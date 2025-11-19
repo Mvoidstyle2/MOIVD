@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MVØIDo — Loja</title>
+  <style>
+    /* Reset básico */
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family: "Helvetica Neue", Arial, sans-serif;background:#fff;color:#111;line-height:1.2}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+    /* Top strip e header */
+    .top-strip{background:#000;color:#fff;padding:8px 12px;text-align:center;font-size:13px}
+    header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #eee;position:sticky;top:0;background:#fff;z-index:50}
+    .logo{font-weight:700;letter-spacing:2px;font-size:20px}
+    .controls{display:flex;gap:14px;align-items:center}
+    .icon-btn{width:36px;height:36px;border-radius:6px;display:flex;align-items:center;justify-content:center;background:transparent;border:1px solid transparent;cursor:pointer}
+    .search{flex:1;max-width:640px;margin:12px auto;display:flex;padding:8px 12px;border-radius:8px;border:1px solid #eee;background:#fff}
+    .search input{flex:1;border:0;outline:none;font-size:15px;padding:6px}
+    .search button{background:#111;color:#fff;border:none;padding:8px 10px;border-radius:6px;cursor:pointer}
+
+    /* Banner */
+    .banner{background:#111;color:#fff;padding:28px 16px;text-align:center;margin:18px auto;border-radius:8px;max-width:1100px}
+    .banner h1{font-size:20px;margin-bottom:8px}
+    .banner p{font-size:14px;margin-bottom:12px}
+
+    /* Categories carousel */
+    .cats{display:flex;gap:18px;padding:18px 16px;overflow:auto;scroll-snap-type:x mandatory}
+    .cat{min-width:88px;flex:0 0 auto;text-align:center;scroll-snap-align:start}
+    .cat .imgwrap{width:88px;height:88px;border-radius:50%;background:#f2f2f2;display:flex;align-items:center;justify-content:center;margin:0 auto 8px}
+    .cat p{font-size:13px;letter-spacing:0.6px}
+
+    /* Section */
+    .container{max-width:1100px;margin:12px auto;padding:0 16px}
+    h2.section-title{font-size:28px;text-align:center;margin:22px 0 12px;letter-spacing:1px}
+    .products{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .card{background:#fff;border:1px solid #eee;border-radius:10px;padding:12px;text-align:center}
+    .card .img{height:160px;background:#f5f5f5;border-radius:8px;margin-bottom:8px;display:flex;align-items:center;justify-content:center}
+
+    /* Footer */
+    footer{padding:22px 16px;text-align:center;color:#666;font-size:14px;border-top:1px solid #f0f0f0;margin-top:30px}
+
+    /* Sidebar menu */
+    .overlay{position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:60;display:none}
+    .sidebar{position:fixed;right:0;top:0;height:100vh;width:320px;max-width:86%;background:#fff;z-index:70;transform:translateX(100%);transition:transform .25s ease}
+    .sidebar.open{transform:translateX(0)}
+    .sidebar .head{display:flex;align-items:center;justify-content:space-between;padding:18px;border-bottom:1px solid #eee}
+    .sidebar nav{padding:10px 0}
+    .sidebar a{display:block;padding:14px 18px;border-bottom:1px solid #fafafa;color:#111;font-weight:600}
+    .sidebar .sub{background:#f5f5f5;font-weight:600}
+
+    /* Cookie bar */
+    .cookie{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;background:#fff;border-radius:8px;padding:12px 14px;box-shadow:0 10px 20px rgba(0,0,0,0.08);z-index:80;display:flex;gap:12px;align-items:center;max-width:980px;width:calc(100% - 40px)}
+    .cookie p{font-size:13px;color:#222}
+    .cookie button{background:#111;color:#fff;border:none;padding:10px 14px;border-radius:8px;cursor:pointer}
+
+    /* Responsive */
+    @media(min-width:900px){
+      .products{grid-template-columns:repeat(4,1fr)}
+      .banner h1{font-size:24px}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-strip">ENVIOS IMEDIATO PARA TODO BRASIL</div>
+
+  <header>
+    <div style="display:flex;align-items:center;gap:12px">
+      <button id="openMenu" class="icon-btn" aria-label="menu" title="menu">
+        <svg width="18" height="14" viewBox="0 0 24 24" fill="none"><path d="M3 6h18M3 12h18M3 18h18" stroke="#111" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <div class="logo">MVØIDo</div>
+    </div>
+
+    <div class="controls">
+      <a href="#" title="carrinho" class="icon-btn" style="border:1px solid #eee;padding:6px 10px;border-radius:8px">🛒 <span style="font-size:12px;margin-left:6px">0</span></a>
+    </div>
+  </header>
+
+  <div class="search container" style="margin-top:12px">
+    <input placeholder="O que você está buscando?" />
+    <button>Buscar</button>
+  </div>
+
+  <section class="banner container">
+    <h1>BLACK FRIDAY — OFERTAS ESPECIAIS</h1>
+    <p>Até 60% de desconto • Aproveite agora</p>
+    <a href="#" style="display:inline-block;background:#fff;color:#111;padding:8px 12px;border-radius:6px;font-weight:700">CLIQUE AQUI</a>
+  </section>
+
+  <section class="cats">
+    <div class="cat"><div class="imgwrap">CALÇAS</div><p>CALÇAS</p></div>
+    <div class="cat"><div class="imgwrap">MOLETON</div><p>MOLETONS</p></div>
+    <div class="cat"><div class="imgwrap">CAMISETA</div><p>CAMISETAS</p></div>
+    <div class="cat"><div class="imgwrap">SHORTS</div><p>SHORTS</p></div>
+    <div class="cat"><div class="imgwrap">ACESSÓRIO</div><p>ACESSÓRIOS</p></div>
+    <div class="cat"><div class="imgwrap">TÊNIS</div><p>TÊNIS</p></div>
+    <div class="cat"><div class="imgwrap">PROMO</div><p>PROMOÇÕES</p></div>
+  </section>
+
+  <main class="container">
+    <h2 class="section-title">MAIS VENDIDOS</h2>
+    <div class="products">
+      <div class="card"><div class="img">Imagem produto</div><div style="font-weight:700;margin:6px 0">Camiseta MVØIDo</div><div style="color:#777;margin-bottom:8px">R$ 79,90</div><button style="background:#111;color:#fff;border:none;padding:8px 10px;border-radius:8px">Comprar</button></div>
+      <div class="card"><div class="img">Imagem produto</div><div style="font-weight:700;margin:6px 0">Shorts Básico</div><div style="color:#777;margin-bottom:8px">R$ 99,90</div><button style="background:#111;color:#fff;border:none;padding:8px 10px;border-radius:8px">Comprar</button></div>
+      <div class="card"><div class="img">Imagem produto</div><div style="font-weight:700;margin:6px 0">Calça Destroy</div><div style="color:#777;margin-bottom:8px">R$ 149,90</div><button style="background:#111;color:#fff;border:none;padding:8px 10px;border-radius:8px">Comprar</button></div>
+      <div class="card"><div class="img">Imagem produto</div><div style="font-weight:700;margin:6px 0">Moleton Oversize</div><div style="color:#777;margin-bottom:8px">R$ 189,90</div><button style="background:#111;color:#fff;border:none;padding:8px 10px;border-radius:8px">Comprar</button></div>
+    </div>
+  </main>
+
+  <footer>© <strong>MVØIDo</strong> — Todos os direitos reservados.</footer>
+
+</body>
+</html>
